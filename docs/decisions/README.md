@@ -10,3 +10,4 @@ Architecture decision records for the template itself. One file per decision, nu
 | [0004](0004-ownership-markers-and-state-file.md) | Ownership classes, AGENTS.md markers, project-owned state file |
 | [0005](0005-enforcement-scope.md) | Deterministic enforcement scope; GitHub Free ruleset limits |
 | [0006](0006-sub-project-nesting.md) | Sub-project nesting: one level, same backing and domain, flat folders |
+| [0007](0007-retire-hm-prefix.md) | Retire `hm-`: a project without a repository has no backing prefix and starts with a domain |

@@ -70,7 +70,7 @@ project_id:
     Use lowercase letters, digits, and single hyphens only.
     {%- elif segs[0] != 'ai' -%}
     A repository Project ID starts with the backing prefix ai-.
-    {%- elif segs[1] in ['ai', 'hm'] -%}
+    {%- elif segs[1] == 'ai' -%}
     Use exactly one backing prefix.
     {%- elif 'private' in segs[:-1] -%}
     The -private visibility suffix must be the final segment.

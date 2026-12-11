@@ -231,7 +231,7 @@ class TestValidator(TemplateTestCase):
         dest = self.copy("ai-biz-example-assisted")
         checker = self.load_validator(dest)
         cases = ["ai-biz-example-shop", "ai-example", "ai-am-printer-profiles-private",
-                 "ai-home-example-api-private", "biz-example", "ai-hm-example", "ai-private-example",
+                 "ai-home-example-api-private", "biz-example", "ai-ai-example", "ai-hm-example", "ai-private-example",
                  "ai-example-private-api", "ai-biz-shop-v2", "ai-biz", "AI-Example", "ai--x", "ai-biz-private",
                  "ai-home-maint-porch", "ai-home-maint-porch-private"]
         for project_id in cases:

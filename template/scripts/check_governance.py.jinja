@@ -119,7 +119,7 @@ def project_id_error(project_id):
         return "use lowercase letters, digits, and single hyphens only"
     if segs[0] != "ai":
         return "a repository Project ID starts with the backing prefix ai-"
-    if segs[1] in ("ai", "hm"):
+    if segs[1] == "ai":
         return "use exactly one backing prefix"
     if "private" in segs[:-1]:
         return "the -private visibility suffix must be the final segment"

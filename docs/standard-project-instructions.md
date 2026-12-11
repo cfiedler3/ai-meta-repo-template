@@ -1,6 +1,6 @@
 # Standard: Assistant Project Instructions
 
-Defines what an assistant's project settings (the per-project instruction field in a chat assistant) contain for a repository created from this template. Scope: `ai-` repositories. `hm-` projects have no repository and are out of scope.
+Defines what an assistant's project settings (the per-project instruction field in a chat assistant) contain for a repository created from this template. Scope: `ai-` repositories. Projects without a repository carry no backing prefix and are out of scope.
 
 ## 1. Principle
 

@@ -141,6 +141,20 @@ A sub-project is a separate project with its own lifecycle, context, and assista
 6. Renaming a parent renames every child, on all three artifacts.
 7. A child may add `-private` independently of its parent.
 
+### Multi-repo projects
+
+A project may be backed by several repositories. See ADR 0008.
+
+1. The Project ID of a project that spans several repositories is their shared prefix, taken at the `project` segment: `[backing]-[domain]-[project]`.
+2. Each repository keeps its full ID: `[backing]-[domain]-[project]-[descriptor]`.
+3. A Project ID never stops at the domain segment. `ai-biz` is not a Project ID, even when several repositories start with it.
+4. A repository whose name is exactly the Project ID is the hub. It holds the project-level `AGENTS.md`.
+5. A repository without the shared prefix is not a member. Rename it into the project, or keep it as a separate project.
+6. The `ai-` backing prefix means the project is backed by one or more repositories.
+7. Local clones stay flat under `<projects-root>` (Section 2). Never store one clone inside another.
+
+Example: project `ai-biz-example-shop`, with hub repository `ai-biz-example-shop` and member repositories `ai-biz-example-shop-api` and `ai-biz-example-shop-ui`.
+
 ---
 
 ## 8. Retirement
@@ -205,6 +219,7 @@ Archived projects and backup archives (`.zip`) are exempt from this standard.
 
 | Date | Change |
 |---|---|
+| 2026-12-20 | Section 7: multi-repo project rules (ADR 0008) |
 | 2026-12-11 | Retired the `hm-` prefix: a project without a repository has no backing prefix and starts with a domain. Sections 2 to 6, 8, 10, 11 (ADR 0007) |
 | 2026-11-27 | Section 3: optional `child` segment. Section 7: sub-project nesting rules replace the deferral (ADR 0006). Sections 10, 11: checks and anti-patterns |
 | 2026-11-27 | Section 4: version control and backup are separate needs. Section 8: preserve local-only content before deleting a clone |

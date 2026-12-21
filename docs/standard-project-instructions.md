@@ -18,7 +18,7 @@ Defines what an assistant's project settings (the per-project instruction field 
 
 - Keep it short. If a section grows past a screen, the content belongs in the repository.
 - Require a load confirmation in the first reply that names the commit `AGENTS.md` was read at, and a stop when it could not be read. Project settings are guidance, not enforcement; the confirmation shows the owner at once whether the bootstrap ran (for example, a connector disabled in that chat fails without an error).
-- The Project ID appears verbatim and matches the repository name and local folder (see `standard-naming-project.md`).
+- The Project ID appears verbatim and matches the repository name and local folder; in a multi-repo project, the hub repository's (see `standard-naming-project.md`, Section 7).
 - Every repository the session must attach — the project repository and each enabled module — must be granted to every assistant integration the owner uses (chat connector and coding-agent app are separate installations with separate repository access lists). Grant access at repository creation.
 - When `AGENTS.md` changes in a way that affects bootstrap (new module, renamed document, profile change), update project settings in the same change.
 
@@ -57,3 +57,4 @@ Defines what an assistant's project settings (the per-project instruction field 
 |---|---|
 | 2026-11-27 | Cold-session rules depend on the development profile (`standard-governance-profiles.md`) |
 | 2026-11-28 | Start-of-session steps split by runtime (chat reads through the connector; coding agent clones); first reply must confirm the `AGENTS.md` commit it loaded |
+| 2026-12-20 | The Project ID matches the hub repository in a multi-repo project (ADR 0008) |

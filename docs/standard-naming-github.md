@@ -8,7 +8,7 @@ Define the GitHub-specific rules for repositories. Project identity, naming form
 
 ## 2. Repository Name
 
-A repository's name is the Project ID, exactly as defined in the project standard. Every repository is an `ai-` project. A project without a repository carries no backing prefix (project standard, Section 4).
+A repository's name is the Project ID, exactly as defined in the project standard; a member of a multi-repo project adds its descriptor (project standard, Section 7). Every repository is an `ai-` project. A project without a repository carries no backing prefix (project standard, Section 4).
 
 **Examples:**
 - `ai-biz-example-shop`
@@ -153,6 +153,7 @@ Defined in each repository's `AGENTS.md` (Source control section) and enforced b
 
 | Date | Change |
 |---|---|
+| 2026-12-20 | Section 2: member repositories of a multi-repo project add a descriptor to the Project ID (ADR 0008) |
 | 2026-12-11 | Section 2: `hm-` retired; a project without a repository has no backing prefix (ADR 0007) |
 | 2026-11-27 | Section 6: delete a local clone only after local-only content is preserved (project standard, Section 8) |
 | 2026-11-27 | Section 3: Copier provisioning, required `governance` check, GitHub Free ruleset limit. Section 4: required actions use Copier answers. Section 9: replaced stale future extensions with a pointer to `AGENTS.md` |

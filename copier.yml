@@ -131,7 +131,7 @@ copyright_year:
 
 efficiency_routing:
   type: bool
-  help: "Enable the optional efficiency-routing module (needs a sibling ai-code-efficiency clone)"
+  help: "Enable the optional efficiency-routing module (needs a sibling ai-meta-code-efficiency clone)"
   default: false
 
 extra_types:

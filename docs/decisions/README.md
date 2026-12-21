@@ -11,3 +11,4 @@ Architecture decision records for the template itself. One file per decision, nu
 | [0005](0005-enforcement-scope.md) | Deterministic enforcement scope; GitHub Free ruleset limits |
 | [0006](0006-sub-project-nesting.md) | Sub-project nesting: one level, same backing and domain, flat folders |
 | [0007](0007-retire-hm-prefix.md) | Retire `hm-`: a project without a repository has no backing prefix and starts with a domain |
+| [0008](0008-multi-repo-projects.md) | Multi-repo projects: the Project ID is the shared prefix at the project segment; the exact match is the hub |

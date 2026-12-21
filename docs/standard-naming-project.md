@@ -12,12 +12,12 @@ This standard is vendor-neutral. Platform-specific rules (repository visibility,
 
 A project is any ongoing area of work with its own context, files, and decisions. It exists the moment an assistant project or a local folder is created for it. A source repository is optional.
 
-Every project has exactly one **Project ID**. Every artifact of the project carries that ID exactly:
+Every project has exactly one **Project ID**. Every artifact of the project carries that ID exactly; in a multi-repo project, each member repository and its local folder extend it with a descriptor (Section 7):
 
 | Artifact | Name |
 |---|---|
 | Assistant project | Project ID |
-| Source repository (if any) | Project ID |
+| Source repositories (if any) | Project ID |
 | Local folder | `<projects-root>/<Project ID>/` |
 
 `<projects-root>` is the single top-level folder for all projects on a machine. It is defined once per machine and is not part of any Project ID.
@@ -34,7 +34,7 @@ Renaming a project means renaming all three. Adding or removing a repository add
 
 | Segment | Required | Meaning |
 |---|---|---|
-| `backing` | With a repository | `ai-` when the project has a repository; omitted when it has none (Section 4) |
+| `backing` | With a repository | `ai-` when the project has one or more repositories; omitted when it has none (Section 4) |
 | `domain` | Without a repository: yes. With one: recommended | Area of life or work (Section 5) |
 | `project` | Yes | The initiative name (Section 6) |
 | `child` | No | Sub-project of an existing parent project (Section 7) |
@@ -62,7 +62,7 @@ Renaming a project means renaming all three. Adding or removing a repository add
 
 ## 4. Backing Prefix (Repository Projects Only)
 
-The first segment states where the project's source of truth lives. It is observable, not a judgment call. Only a project with a repository carries a backing prefix; a project without one starts with its domain.
+The first segment states where the project's source of truth lives. It is observable, not a judgment call. Only a project with one or more repositories carries a backing prefix; a project without one starts with its domain.
 
 | First segment | Backing store | Tooling |
 |---|---|---|
@@ -72,7 +72,7 @@ The first segment states where the project's source of truth lives. It is observ
 **Rules**
 
 1. A repository is always `ai-`. Every repository is created from `ai-meta-repo-template` and carries `AGENTS.md` (imported by the assistant's instruction file).
-2. A project without a repository has no backing prefix and starts with a domain from Section 5, so the first segment always tells the two apart: `ai` means a repository, a domain means none. Leave the repository out when the content does not warrant version control. Version control and backup are separate needs: a project gets a repository when it needs version history or agent commits, and any project whose loss would matter needs a backup, with or without one. Content kept out of the repository on purpose, such as a `-private` project's `data/` folder (`standard-naming-github.md`, Section 4), is not protected by version control.
+2. A project without a repository has no backing prefix and starts with a domain from Section 5, so the first segment always tells the two apart: `ai` means one or more repositories, a domain means none. Leave the repository out when the content does not warrant version control. Version control and backup are separate needs: a project gets a repository when it needs version history or agent commits, and any project whose loss would matter needs a backup, with or without one. Content kept out of the repository on purpose, such as a `-private` project's `data/` folder (`standard-naming-github.md`, Section 4), is not protected by version control.
 3. Promotion (no repository → `ai-`): initialize the repository, push, register it with the assistant's repository connector, add `ai-` to the front of every artifact's name. Demotion is the reverse.
 4. The assistant's repository connector grants access to all active `ai-` repositories and nothing else. Any mismatch is drift and is corrected.
 5. There is no prefix for "no repository". A name carries only what stays true for the project's life, and whether a project has a repository can change, so the marker is kept to the projects that have one (ADR 0007). The former `hm-` prefix is retired.
@@ -118,7 +118,7 @@ The domain names the area of life or work. Use one domain, or none if it adds no
 
 ## 7. Descriptor (Optional)
 
-Add a suffix when a project has separately managed components.
+Add a suffix for a separately managed component. The table lists common suffixes; any other suffix that names the component clearly is allowed (ADR 0008).
 
 | Suffix | Purpose |
 |---|---|
@@ -127,19 +127,34 @@ Add a suffix when a project has separately managed components.
 | `-scripts` | Automation / scripts |
 | `-infra` | Infrastructure / configuration |
 
-Component projects carry the same backing and domain prefixes as their parent. A visibility suffix, if used, follows the descriptor (`ai-example-api-private`).
+A component is a member of a multi-repo project (below) and carries the same backing and domain prefixes as its hub. A visibility suffix, if used, follows the descriptor (`ai-example-api-private`).
 
 ### Sub-projects
 
 A sub-project is a separate project with its own lifecycle, context, and assistant project, nested under a parent. Work that lacks these is a folder inside the parent, not a sub-project. See ADR 0006.
 
 1. A child's Project ID is the parent's Project ID (without its visibility suffix) plus exactly one `child` segment: `ai-home-maint` → `ai-home-maint-porch`.
-2. Descriptors are the closed list in the table above. Any other segment after a parent's ID is a child. Order: `[project]-[child]-[descriptor]-[visibility]`.
+2. A segment after a parent's ID names a child only when that project has its own assistant project and lifecycle; otherwise it is the descriptor of a multi-repo member (ADR 0008). Order: `[project]-[child]-[descriptor]-[visibility]`.
 3. A child carries the parent's backing prefix and domain. Promoting or demoting one promotes or demotes both.
 4. One level of nesting only. Local folders stay flat (Section 2); a child is never stored inside its parent's folder.
 5. The parent exists before any child is created.
 6. Renaming a parent renames every child, on all three artifacts.
 7. A child may add `-private` independently of its parent.
+
+### Multi-repo projects
+
+A project may be backed by several repositories. See ADR 0008.
+
+1. The Project ID of a project that spans several repositories is their shared prefix, taken at the `project` segment: `[backing]-[domain]-[project]`.
+2. Each repository keeps its full ID: `[backing]-[domain]-[project]-[descriptor]-[visibility]`. A member may differ from the hub only by `-private`.
+3. Members share the project's assistant project, named with the Project ID. A repository with its own assistant project and lifecycle is a sub-project (above), not a member.
+4. A Project ID never stops at the domain segment. `ai-biz` is not a Project ID, even when several repositories start with it.
+5. A repository whose name is exactly the Project ID is the hub. It holds the project-level `AGENTS.md`.
+6. A repository without the shared prefix is not a member. Rename it into the project, or keep it as a separate project.
+7. The `ai-` backing prefix means the project is backed by one or more repositories.
+8. Local clones stay flat under `<projects-root>` (Section 2). Never store one clone inside another.
+
+Example: project `ai-biz-example-shop`, with hub repository `ai-biz-example-shop` and member repositories `ai-biz-example-shop-api`, `ai-biz-example-shop-engine`, and `ai-biz-example-shop-private`, all served by the assistant project `ai-biz-example-shop`.
 
 ---
 
@@ -147,7 +162,7 @@ A sub-project is a separate project with its own lifecycle, context, and assista
 
 | Project type | Retirement action |
 |---|---|
-| `ai-` | Preserve local-only content (below); archive the repository on the hosting platform; remove it from the connector; delete the local clone |
+| `ai-` | Preserve local-only content (below); archive each repository on the hosting platform; remove each from the connector; delete each local clone |
 | No repository | Move the folder to `<projects-root>/Archive/` |
 
 **Preserve local-only content before deleting a clone.** A clone can hold content the repository does not, including a `-private` project's untracked `data/` folder.
@@ -173,13 +188,14 @@ Archived projects and backup archives (`.zip`) are exempt from this standard.
 
 ## 10. Validation Checklist
 
-- [ ] With a repository: `ai-` once, in first position. Without one: no backing prefix, and a Section 5 domain in first position
-- [ ] `ai-` only if a repository exists and is in the connector
+- [ ] With one or more repositories: `ai-` once, in first position. Without any: no backing prefix, and a Section 5 domain in first position
+- [ ] `ai-` only if at least one repository exists and every repository is in the connector
 - [ ] Domain from the Section 5 table; omitted only on an `ai-` project
 - [ ] Lowercase, hyphen-separated, no version numbers
 - [ ] Visibility suffix, if used, is `-private`, is last, and appears on every artifact
 - [ ] Assistant project, repository, and local folder all carry the ID exactly
 - [ ] Sub-project: parent exists, same backing prefix and domain, one level deep (Section 7)
+- [ ] Multi-repo: Project ID stops at the project segment; members carry the shared prefix and share the assistant project; clones flat (Section 7)
 - [ ] Platform-specific checks completed (see the platform standard)
 
 ---
@@ -191,10 +207,11 @@ Archived projects and backup archives (`.zip`) are exempt from this standard.
 - `example-notes` with no repository (no domain, so the name does not show that the project has no repository)
 - `hm-home-finance` (retired `hm-` prefix; use `home-finance`)
 - Repository `ai-personal-example` with assistant project `ai-example` (misaligned)
-- Repository `ai-example-private` with assistant project `ai-example` (visibility suffix dropped from one artifact)
+- Single-repository project: repository `ai-example-private` with assistant project `ai-example` (visibility suffix dropped from one artifact)
 - `ai-private-example` or `ai-example-private-api` (visibility suffix not last)
 - `ai-example` folder with no repository (wrong backing prefix)
 - `ai-home-maint-porch-front` (two levels of nesting)
+- `ai-biz` as a Project ID (stops at the domain segment)
 - `home-maint` with child `ai-home-maint-porch` (child backing differs from parent)
 - A child folder inside its parent's folder
 - A copy of this document in another repository
@@ -205,6 +222,7 @@ Archived projects and backup archives (`.zip`) are exempt from this standard.
 
 | Date | Change |
 |---|---|
+| 2026-12-20 | Section 7: multi-repo project rules; descriptors are an open list; a child is defined by its own assistant project and lifecycle. Sections 2, 3, 4, 8, 10, 11: `ai-` means one or more repositories (ADR 0008) |
 | 2026-12-11 | Retired the `hm-` prefix: a project without a repository has no backing prefix and starts with a domain. Sections 2 to 6, 8, 10, 11 (ADR 0007) |
 | 2026-11-27 | Section 3: optional `child` segment. Section 7: sub-project nesting rules replace the deferral (ADR 0006). Sections 10, 11: checks and anti-patterns |
 | 2026-11-27 | Section 4: version control and backup are separate needs. Section 8: preserve local-only content before deleting a clone |

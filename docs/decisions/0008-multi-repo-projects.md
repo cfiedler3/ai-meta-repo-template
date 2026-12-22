@@ -1,7 +1,7 @@
 # 0008. Multi-repo projects
 
 - Date: 2026-12-20
-- Status: proposed
+- Status: accepted (owner approved 2026-12-21)
 
 ## Context
 

@@ -1,7 +1,7 @@
 # 0007. Retire the hm- prefix
 
 - Date: 2026-12-11
-- Status: proposed
+- Status: accepted (owner approved 2026-12-21)
 
 ## Context
 

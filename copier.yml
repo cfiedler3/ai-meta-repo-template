@@ -49,7 +49,7 @@ template_repo:
 # tests/test_template.py fails if the two diverge.
 domains:
   type: yaml
-  default: [am, biz, home, meta, personal, trip]
+  default: [am, biz, game, home, meta, personal, trip]
   when: false
 
 commit_types:

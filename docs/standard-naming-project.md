@@ -94,6 +94,7 @@ The domain names the area of life or work. Use one domain, or none if it adds no
 |---|---|---|
 | `am-` | Additive manufacturing (3D printing) | `ai-am-printer-model-slicer-profiles` |
 | `biz-` | Business initiatives | `ai-biz-example-shop` |
+| `game-` | Game development (design, code, assets) | `ai-game-example-arena` |
 | `home-` | Household matters, shared or co-managed (finance, maintenance, property) | `home-finance` |
 | `meta-` | Projects that scaffold, govern, or support other projects (templates, standards, shared workflows, shared agent assets) | `ai-meta-repo-template` |
 | `personal-` | Individual projects owned solely by the author (career, site, certifications) | `ai-personal-example-site` |
@@ -222,6 +223,7 @@ Archived projects and backup archives (`.zip`) are exempt from this standard.
 
 | Date | Change |
 |---|---|
+| 2026-12-24 | Section 5: added `game-` domain |
 | 2026-12-20 | Section 7: multi-repo project rules; descriptors are an open list; a child is defined by its own assistant project and lifecycle. Sections 2, 3, 4, 8, 10, 11: `ai-` means one or more repositories (ADR 0008) |
 | 2026-12-11 | Retired the `hm-` prefix: a project without a repository has no backing prefix and starts with a domain. Sections 2 to 6, 8, 10, 11 (ADR 0007) |
 | 2026-11-27 | Section 3: optional `child` segment. Section 7: sub-project nesting rules replace the deferral (ADR 0006). Sections 10, 11: checks and anti-patterns |

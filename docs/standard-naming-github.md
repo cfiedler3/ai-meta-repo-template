@@ -19,7 +19,7 @@ A repository's name is the Project ID, exactly as defined in the project standar
 
 ## 3. Repository Creation
 
-- Create from `ai-meta-repo-template` with Copier (`procedure-provisioning.md`) so the repository carries `AGENTS.md` for its development profile, the assistant instruction file that imports it, the governance check, and the standard license.
+- Create from `ai-meta-repo-template` with Copier (`procedure-provisioning.md`) so the repository carries `AGENTS.md` for its development profile, the assistant instruction file that imports it, the governance check, and its `LICENSE` (the `license` answer: proprietary by default for private repositories, MIT for public ones).
 - Create with private visibility unless public visibility has been explicitly approved. `meta-` repositories are public by default, since public repositories must be able to link to them.
 - Add the repository to the assistant's GitHub connector at creation.
 - Add a `protect-main` branch ruleset: require a pull request, block force pushes, squash merge only, and require the `governance` status check. On GitHub Free, rulesets are enforced on public repositories only; on a private repository the check runs but does not block merging.
@@ -57,6 +57,7 @@ When a Project ID ends in `-private`, complete every action below. Actions 1 to 
 
 - An unmarked repository is neither automatically public nor approved for publication.
 - Publishing a repository or changing it to public requires separate explicit approval and review of the files and Git history intended for publication. Removing `-private` does not grant approval or change access settings.
+- Before making a repository public, re-answer `license` (for example `copier update --defaults --vcs-ref=:current: --data visibility=public --data license=mit`); the stored answer does not follow visibility.
 - Keep sensitive records and supporting evidence outside tracked repository content, even when the repository is private.
 - Maintain explicit project inclusion and exclusion lists for discovery. `ai-*` finds all project repositories and `ai-*-private` finds names marked private; neither filter establishes actual visibility or permission to inspect content.
 - Existing repositories need not be renamed solely to adopt this marker. Any separately authorized rename must preserve alignment with the assistant project and local folder.

@@ -1,3 +1,4 @@
+{% if license == 'mit' -%}
 MIT License
 
 Copyright (c) {{ copyright_year }} {{ copyright_holder }}
@@ -19,3 +20,29 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+{% else -%}
+Copyright (c) {{ copyright_year }} {{ copyright_holder }}. All rights reserved.
+
+PROPRIETARY AND CONFIDENTIAL
+
+This repository and its contents, other than third-party components, which
+remain under their own licenses (the "Materials"), are the private and
+confidential property of the copyright holder.
+
+No license or right is granted to any person or entity, by implication,
+estoppel, or otherwise. Without the prior express written permission of the
+copyright holder, you may not, in whole or in part:
+
+  - access, view, read, or use the Materials;
+  - copy, reproduce, store, or retain the Materials;
+  - modify, adapt, translate, or create derivative works from the Materials;
+  - distribute, publish, disclose, share, sublicense, sell, or otherwise make
+    the Materials available to any third party;
+  - use the Materials to train, fine-tune, evaluate, or otherwise develop any
+    machine learning or artificial intelligence model or dataset.
+
+Access to this repository granted by the copyright holder permits use of the
+Materials only for the purpose for which that access was granted.
+
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+{% endif -%}

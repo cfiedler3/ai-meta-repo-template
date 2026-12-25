@@ -119,14 +119,26 @@ owner:
     Enter a GitHub account or organization name.
     {%- endif -%}
 
+license:
+  type: str
+  help: "License for the generated repository"
+  choices:
+    "proprietary - all rights reserved, no license granted": proprietary
+    "mit - MIT open-source license": mit
+  default: "{{ 'mit' if visibility == 'public' else 'proprietary' }}"
+  validator: >-
+    {%- if license == 'proprietary' and visibility == 'public' -%}
+    The proprietary notice is written for private repositories. Choose mit for a public repository.
+    {%- endif -%}
+
 copyright_holder:
   type: str
-  help: "Copyright holder for the MIT license"
+  help: "Copyright holder named in LICENSE"
   default: "{{ owner }}"
 
 copyright_year:
   type: int
-  help: "Copyright year for the MIT license"
+  help: "Copyright year named in LICENSE"
   default: "{{ '%Y' | strftime }}"
 
 efficiency_routing:

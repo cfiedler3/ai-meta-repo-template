@@ -134,7 +134,7 @@ A component or product with a descriptor is a member of a multi-repo project (be
 
 A sub-project is a separate project with its own lifecycle, context, and assistant project, nested under a parent. Work that lacks these is a folder inside the parent, not a sub-project. See ADR 0006.
 
-1. A child's Project ID is the parent's Project ID (without its visibility suffix) plus exactly one `child` segment: `ai-home-maint` → `ai-home-maint-porch`.
+1. A child's Project ID is the parent's Project ID (without its visibility suffix) plus exactly one `child` segment: `ai-home-example` → `ai-home-example-porch`.
 2. A segment after a parent's ID names a child only when that project has its own assistant project and lifecycle; otherwise it is the descriptor of a multi-repo member (ADR 0008). Order: `[project]-[child]-[descriptor]-[visibility]`.
 3. A child carries the parent's backing prefix and domain. Promoting or demoting one promotes or demotes both.
 4. One level of nesting only. Local folders stay flat (Section 2); a child is never stored inside its parent's folder.
@@ -213,9 +213,9 @@ Archived projects and backup archives (`.zip`) are exempt from this standard.
 - Single-repository project: repository `ai-example-private` with assistant project `ai-example` (visibility suffix dropped from one artifact)
 - `ai-private-example` or `ai-example-private-api` (visibility suffix not last)
 - `ai-example` folder with no repository (wrong backing prefix)
-- `ai-home-maint-porch-front` (two levels of nesting)
+- `ai-home-example-porch-front` (two levels of nesting)
 - `ai-biz` as a Project ID (stops at the domain segment)
-- `home-maint` with child `ai-home-maint-porch` (child backing differs from parent)
+- `home-example` with child `ai-home-example-porch` (child backing differs from parent)
 - A child folder inside its parent's folder
 - A copy of this document in another repository
 
@@ -225,6 +225,7 @@ Archived projects and backup archives (`.zip`) are exempt from this standard.
 
 | Date | Change |
 |---|---|
+| 2026-12-24 | Sections 7, 11: generic sub-project examples; no rule change |
 | 2026-12-24 | Section 7: a member can be a standalone product; the hub is optional (ADR 0009) |
 | 2026-12-24 | Section 5: added `game-` domain |
 | 2026-12-20 | Section 7: multi-repo project rules; descriptors are an open list; a child is defined by its own assistant project and lifecycle. Sections 2, 3, 4, 8, 10, 11: `ai-` means one or more repositories (ADR 0008) |

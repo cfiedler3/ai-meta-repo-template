@@ -109,7 +109,7 @@ Report a delegation complete only when all of these hold:
 
 | Module | Status | Reference |
 |---|---|---|
-| Efficiency routing | enabled | `<projects-root>/ai-meta-code-efficiency/AGENTS.md` |
+| Efficiency routing | enabled | `<projects-root>/ai-meta-code-efficiency/EFFICIENCY.md` |
 
 Read each enabled module's reference before starting work. `<projects-root>` is the machine's projects folder, and the reference is a sibling clone, not a copy in this repository. In a hosted session without a projects folder, attach `example-owner/ai-meta-code-efficiency` and clone it as a sibling of this repository first. To turn a module off, run `copier update --defaults --vcs-ref=:current: --data efficiency_routing=false`.
 

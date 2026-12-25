@@ -192,6 +192,51 @@ class TestGeneration(TemplateTestCase):
         self.assertNotIn("cmn-data-handling", self.sections(public))
 
 
+class TestLicense(TemplateTestCase):
+    def assert_license(self, dest, license_id):
+        text = (dest / "LICENSE").read_text(encoding="utf-8")
+        readme = (dest / "README.md").read_text(encoding="utf-8")
+        if license_id == "mit":
+            self.assertTrue(text.startswith("MIT License\n\nCopyright (c) 2026 "), text)
+            self.assertTrue(text.endswith("OTHER DEALINGS IN THE\nSOFTWARE.\n"), text)
+            self.assertIn("MIT. See `LICENSE`.", readme)
+        else:
+            self.assertRegex(text, r"\ACopyright \(c\) 2026 .+\. All rights reserved\.\n\nPROPRIETARY AND CONFIDENTIAL\n")
+            self.assertTrue(text.endswith('THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.\n'), text)
+            self.assertNotIn("Permission is hereby granted", text)
+            self.assertIn("Proprietary. All rights reserved. See `LICENSE`.", readme)
+        self.assertIn("license: %s\n" % license_id, (dest / ".copier-answers.yml").read_text(encoding="utf-8"))
+
+    def test_private_defaults_to_proprietary(self):
+        dest = self.copy("ai-home-example-assisted-private")
+        self.assert_license(dest, "proprietary")
+        self.assert_valid(dest)
+
+    def test_public_meta_project_defaults_to_mit(self):
+        dest = self.tmp / "license-meta" / "ai-meta-example"
+        run(COPIER + ["copy", "--defaults", "--quiet", "--vcs-ref", TAG,
+                      "--data", "project_id=ai-meta-example", "--data", "purpose=Example.",
+                      "--data", "scope=Example.", "--data", "owner=example-owner",
+                      "--data", "copyright_year=2026", str(self.template), str(dest)])
+        self.assert_license(dest, "mit")
+        self.assert_valid(dest)
+
+    def test_explicit_mit_on_private_project(self):
+        dest = self.copy("ai-home-example-assisted-private", extra=("--data", "license=mit"))
+        self.assert_license(dest, "mit")
+        self.assert_valid(dest)
+
+    def test_both_variants_pass_drift_comparison(self):
+        for license_id in ("mit", "proprietary"):
+            with self.subTest(license=license_id):
+                dest = self.copy("ai-biz-example-assisted", extra=("--data", "license=" + license_id))
+                work = self.tmp / ("license-recopy-" + license_id) / dest.name
+                shutil.copytree(dest, work)
+                run(COPIER + ["recopy", "--defaults", "--overwrite", "--quiet", str(work)])
+                code, out = self.validate(dest, "--compare-to", str(work))
+                self.assertEqual(code, 0, out)
+
+
 class TestInheritance(TemplateTestCase):
     def test_layers_per_profile(self):
         """Common everywhere; assisted and agentic exclusive; multi-agent adds to agentic."""
@@ -334,6 +379,47 @@ class TestLifecycle(TemplateTestCase):
         edit(self.template)
         commit_all(self.template, "change for " + tag)
         git(self.template, "tag", tag)
+
+    def test_update_from_answers_without_license(self):
+        """A repository generated before the license question gets the default for its visibility."""
+        def edit_file(path, pattern, replacement):
+            text, count = re.subn(pattern, replacement, path.read_text(encoding="utf-8"))
+            self.assertEqual(count, 1, pattern)
+            write(path, text)
+
+        tpl = self.template
+        paths = [tpl / "copier.yml", tpl / "template/LICENSE.jinja"]
+        current = [p.read_text(encoding="utf-8") for p in paths]
+
+        def remove_question(_):
+            edit_file(paths[0], r"(?ms)^license:\n.*?(?=^copyright_holder:)", "")
+            edit_file(paths[1], r"(?s)\A.*?-%}\n(MIT License.*?)\{% else.*\Z", r"\1")
+
+        def restore_question(_):
+            for path, text in zip(paths, current):
+                write(path, text)
+
+        # README.md.jinja is not reverted: it is created once, so the old render must not need `license`.
+        readme = tpl / "template/README.md.jinja"
+        current_readme = readme.read_text(encoding="utf-8")
+        write(readme, re.sub(r"\{% if license.*?endif %\}", "MIT", current_readme))
+        self.new_template_version("v9.20.0", remove_question)
+        write(readme, current_readme)
+        self.new_template_version("v9.21.0", restore_question)
+
+        for fixture, license_id in (("ai-home-example-assisted-private", "proprietary"),
+                                    ("ai-biz-example-assisted", "mit")):
+            with self.subTest(fixture=fixture):
+                dest = self.copy(fixture, ref="v9.20.0")
+                self.assertNotIn("license:", (dest / ".copier-answers.yml").read_text(encoding="utf-8"))
+                self.init_repo(dest)
+                self.update(dest, "--vcs-ref", "v9.21.0")
+                self.assertEqual(list(dest.rglob("*.rej")), [])
+                answers = (dest / ".copier-answers.yml").read_text(encoding="utf-8")
+                self.assertIn("license: %s\n" % license_id, answers)
+                license_text = (dest / "LICENSE").read_text(encoding="utf-8")
+                self.assertEqual(license_text.startswith("MIT License"), license_id == "mit", license_text)
+                self.assert_valid(dest)
 
     def test_update_preserves_project_content(self):
         dest = self.copy("ai-biz-example-agentic")

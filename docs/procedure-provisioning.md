@@ -25,7 +25,7 @@ cd <projects-root>
 copier copy --vcs-ref vX.Y.Z gh:cfiedler3/ai-meta-repo-template <project-id>
 ```
 
-Copier asks for the Project ID, purpose, scope, profile, visibility, owner, license details, efficiency routing, extra commit types, and, for `-private` IDs, what is sensitive and what may be tracked. Invalid Project IDs are rejected with the reason.
+Copier asks for the Project ID, purpose, scope, profile, visibility, owner, license (proprietary or MIT; defaults to proprietary for private and MIT for public repositories), copyright holder and year, efficiency routing, extra commit types, and, for `-private` IDs, what is sensitive and what may be tracked. Invalid Project IDs are rejected with the reason.
 
 ## 3. Non-interactive (assistant or script)
 
@@ -38,6 +38,7 @@ scope: One sentence.
 profile: assisted
 visibility: private
 owner: <github-account>
+license: proprietary          # optional: proprietary or mit; default follows visibility
 copyright_holder: <name>
 copyright_year: 2026
 efficiency_routing: false

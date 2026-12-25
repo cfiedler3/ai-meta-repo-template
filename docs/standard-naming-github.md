@@ -19,7 +19,7 @@ A repository's name is the Project ID, exactly as defined in the project standar
 
 ## 3. Repository Creation
 
-- Create from `ai-meta-repo-template` with Copier (`procedure-provisioning.md`) so the repository carries `AGENTS.md` for its development profile, the assistant instruction file that imports it, the governance check, and the standard license.
+- Create from `ai-meta-repo-template` with Copier (`procedure-provisioning.md`) so the repository carries `AGENTS.md` for its development profile, the assistant instruction file that imports it, the governance check, and its `LICENSE` (the `license` answer: proprietary by default for private repositories, MIT for public ones).
 - Create with private visibility unless public visibility has been explicitly approved. `meta-` repositories are public by default, since public repositories must be able to link to them.
 - Add the repository to the assistant's GitHub connector at creation.
 - Add a `protect-main` branch ruleset: require a pull request, block force pushes, squash merge only, and require the `governance` status check. On GitHub Free, rulesets are enforced on public repositories only; on a private repository the check runs but does not block merging.

@@ -1,6 +1,6 @@
 # ai-meta-repo-template
 
-Provisions and updates `ai-` repositories with [Copier](https://copier.readthedocs.io/). Each generated repository gets cross-tool agent governance (`AGENTS.md`) for one of three development profiles, a governance check, CI, and the MIT license.
+Provisions and updates `ai-` repositories with [Copier](https://copier.readthedocs.io/). Each generated repository gets cross-tool agent governance (`AGENTS.md`) for one of three development profiles, a governance check, CI, and a `LICENSE`: a proprietary all-rights-reserved notice by default for private repositories, MIT by default for public ones.
 
 | Profile | Use when |
 |---|---|

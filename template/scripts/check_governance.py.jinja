@@ -19,8 +19,8 @@ TEMPLATE_REPO = {{ template_repo | tojson }}
 DOMAINS = {{ domains | tojson }}
 COMMIT_TYPES = {{ commit_types | tojson }}
 PROFILES = ["assisted", "agentic", "multi-agent"]
-QUESTIONS = ["project_id", "purpose", "scope", "profile", "visibility", "owner", "copyright_holder",
-             "copyright_year", "efficiency_routing", "extra_types", "sensitive_data", "tracked_content"]
+QUESTIONS = ["project_id", "purpose", "scope", "profile", "visibility", "owner", "license",
+             "copyright_holder", "copyright_year", "efficiency_routing", "extra_types", "sensitive_data", "tracked_content"]
 SECTIONS_HEAD = {{ common_head | tojson }}
 SECTIONS_AUTONOMY = {{ autonomy | tojson }}
 SECTIONS_BODY = {{ common_body | tojson }}

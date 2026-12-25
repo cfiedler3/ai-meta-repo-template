@@ -38,7 +38,7 @@ Renaming a project means renaming all three. Adding or removing a repository add
 | `domain` | Without a repository: yes. With one: recommended | Area of life or work (Section 5) |
 | `project` | Yes | The initiative name (Section 6) |
 | `child` | No | Sub-project of an existing parent project (Section 7) |
-| `descriptor` | No | Component or scope qualifier (Section 7) |
+| `descriptor` | No | Component, product, or scope qualifier (Section 7) |
 | `visibility` | No | `private` only: the project is intended to remain private. Always the final segment. Platform rules define what it means for a repository (see `standard-naming-github.md`, Section 4) |
 
 **Core rules**
@@ -119,7 +119,7 @@ The domain names the area of life or work. Use one domain, or none if it adds no
 
 ## 7. Descriptor (Optional)
 
-Add a suffix for a separately managed component. The table lists common suffixes; any other suffix that names the component clearly is allowed (ADR 0008).
+Add a suffix for a separately managed component or standalone product. The table lists common component suffixes; any other suffix that names the component or product clearly is allowed (ADR 0008).
 
 | Suffix | Purpose |
 |---|---|
@@ -128,7 +128,7 @@ Add a suffix for a separately managed component. The table lists common suffixes
 | `-scripts` | Automation / scripts |
 | `-infra` | Infrastructure / configuration |
 
-A component is a member of a multi-repo project (below) and carries the same backing and domain prefixes as its hub. A visibility suffix, if used, follows the descriptor (`ai-example-api-private`).
+A component or product with a descriptor is a member of a multi-repo project (below) and carries the project's backing and domain prefixes. A visibility suffix, if used, follows the descriptor (`ai-example-api-private`).
 
 ### Sub-projects
 
@@ -144,18 +144,20 @@ A sub-project is a separate project with its own lifecycle, context, and assista
 
 ### Multi-repo projects
 
-A project may be backed by several repositories. See ADR 0008.
+A project may be backed by several repositories. Members can be components of one product or standalone products, such as one repository per game. See ADR 0008 and ADR 0009.
 
 1. The Project ID of a project that spans several repositories is their shared prefix, taken at the `project` segment: `[backing]-[domain]-[project]`.
 2. Each repository keeps its full ID: `[backing]-[domain]-[project]-[descriptor]-[visibility]`. A member may differ from the hub only by `-private`.
-3. Members share the project's assistant project, named with the Project ID. A repository with its own assistant project and lifecycle is a sub-project (above), not a member.
+3. Members share the project's assistant project, named with the Project ID. A repository with its own assistant project and lifecycle is a sub-project (above), not a member. A standalone product that shares the assistant project is a member, even with its own release cycle.
 4. A Project ID never stops at the domain segment. `ai-biz` is not a Project ID, even when several repositories start with it.
-5. A repository whose name is exactly the Project ID is the hub. It holds the project-level `AGENTS.md`.
+5. A repository whose name is exactly the Project ID is the hub. It holds the project-level `AGENTS.md`. The hub is optional: create it when members share rules or code. Without one, each member's `AGENTS.md` governs that member only, and the assistant project's instructions list the member repositories.
 6. A repository without the shared prefix is not a member. Rename it into the project, or keep it as a separate project.
 7. The `ai-` backing prefix means the project is backed by one or more repositories.
 8. Local clones stay flat under `<projects-root>` (Section 2). Never store one clone inside another.
 
-Example: project `ai-biz-example-shop`, with hub repository `ai-biz-example-shop` and member repositories `ai-biz-example-shop-api`, `ai-biz-example-shop-engine`, and `ai-biz-example-shop-private`, all served by the assistant project `ai-biz-example-shop`.
+Example with a hub: project `ai-biz-example-shop`, with hub repository `ai-biz-example-shop` and member repositories `ai-biz-example-shop-api`, `ai-biz-example-shop-engine`, and `ai-biz-example-shop-private`, all served by the assistant project `ai-biz-example-shop`.
+
+Example without a hub: project `ai-game-example`, with member repositories `ai-game-example-arena` and `ai-game-example-maze`, each a standalone game, both served by the assistant project `ai-game-example`.
 
 ---
 
@@ -223,6 +225,7 @@ Archived projects and backup archives (`.zip`) are exempt from this standard.
 
 | Date | Change |
 |---|---|
+| 2026-12-24 | Section 7: a member can be a standalone product; the hub is optional (ADR 0009) |
 | 2026-12-24 | Section 5: added `game-` domain |
 | 2026-12-20 | Section 7: multi-repo project rules; descriptors are an open list; a child is defined by its own assistant project and lifecycle. Sections 2, 3, 4, 8, 10, 11: `ai-` means one or more repositories (ADR 0008) |
 | 2026-12-11 | Retired the `hm-` prefix: a project without a repository has no backing prefix and starts with a domain. Sections 2 to 6, 8, 10, 11 (ADR 0007) |

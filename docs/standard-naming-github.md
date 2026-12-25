@@ -57,6 +57,7 @@ When a Project ID ends in `-private`, complete every action below. Actions 1 to 
 
 - An unmarked repository is neither automatically public nor approved for publication.
 - Publishing a repository or changing it to public requires separate explicit approval and review of the files and Git history intended for publication. Removing `-private` does not grant approval or change access settings.
+- Before making a repository public, re-answer `license` (for example `copier update --defaults --vcs-ref=:current: --data visibility=public --data license=mit`); the stored answer does not follow visibility.
 - Keep sensitive records and supporting evidence outside tracked repository content, even when the repository is private.
 - Maintain explicit project inclusion and exclusion lists for discovery. `ai-*` finds all project repositories and `ai-*-private` finds names marked private; neither filter establishes actual visibility or permission to inspect content.
 - Existing repositories need not be renamed solely to adopt this marker. Any separately authorized rename must preserve alignment with the assistant project and local folder.

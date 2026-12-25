@@ -19,5 +19,6 @@ The template always rendered an MIT `LICENSE`. Private repositories therefore ca
 - Release: minor (a new question with a default).
 - On update, an existing private repository gets the proprietary `LICENSE` unless `license=mit` is passed; see `procedure-downstream-migration.md`, Section 6.
 - A downstream proprietary notice passes the drift check only if it matches the template text.
-- The stored answer does not follow a later visibility change.
+- The stored answer does not follow a later visibility change. `proprietary` is rejected for a public repository.
+- The drift check now renders the recorded version; repositories generated before v1.6.0 carry the older script, which compares against the latest tag, so they fail `template-drift` from the v1.6.0 tag until they update.
 - Rejected: making `LICENSE` project-owned (the license would no longer be checked); keeping MIT and letting each repository override it (the drift check fails).

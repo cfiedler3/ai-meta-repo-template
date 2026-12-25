@@ -227,14 +227,23 @@ class TestLicense(TemplateTestCase):
         self.assert_valid(dest)
 
     def test_both_variants_pass_drift_comparison(self):
+        # A private fixture: mit is not its default, so this proves the stored answer persists.
         for license_id in ("mit", "proprietary"):
             with self.subTest(license=license_id):
-                dest = self.copy("ai-biz-example-assisted", extra=("--data", "license=" + license_id))
+                dest = self.copy("ai-home-example-assisted-private", extra=("--data", "license=" + license_id))
                 work = self.tmp / ("license-recopy-" + license_id) / dest.name
                 shutil.copytree(dest, work)
-                run(COPIER + ["recopy", "--defaults", "--overwrite", "--quiet", str(work)])
+                run(COPIER + ["recopy", "--defaults", "--overwrite", "--quiet", "--vcs-ref=:current:", str(work)])
                 code, out = self.validate(dest, "--compare-to", str(work))
                 self.assertEqual(code, 0, out)
+
+    def test_proprietary_rejected_for_public_repository(self):
+        result = run(COPIER + ["copy", "--defaults", "--quiet", "--pretend", "--vcs-ref", TAG,
+                               "--data-file", str(FIXTURES / "ai-biz-example-assisted.yml"),
+                               "--data", "license=proprietary",
+                               str(self.template), str(self.tmp / "pretend-license")], check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("written for private repositories", result.stderr)
 
 
 class TestInheritance(TemplateTestCase):
@@ -370,7 +379,7 @@ class TestValidator(TemplateTestCase):
         commit_all(dest, "docs: project rule")
         work = self.tmp / "recopy" / dest.name
         shutil.copytree(dest, work)
-        run(COPIER + ["recopy", "--defaults", "--overwrite", "--quiet", str(work)])
+        run(COPIER + ["recopy", "--defaults", "--overwrite", "--quiet", "--vcs-ref=:current:", str(work)])
         self.assertEqual(self.validate(dest, "--compare-to", str(work))[0], 0)
 
 
@@ -380,8 +389,8 @@ class TestLifecycle(TemplateTestCase):
         commit_all(self.template, "change for " + tag)
         git(self.template, "tag", tag)
 
-    def test_update_from_answers_without_license(self):
-        """A repository generated before the license question gets the default for its visibility."""
+    def pre_license_versions(self, old_tag, new_tag):
+        """Tag a version without the license question (MIT only), then the current template."""
         def edit_file(path, pattern, replacement):
             text, count = re.subn(pattern, replacement, path.read_text(encoding="utf-8"))
             self.assertEqual(count, 1, pattern)
@@ -403,9 +412,26 @@ class TestLifecycle(TemplateTestCase):
         readme = tpl / "template/README.md.jinja"
         current_readme = readme.read_text(encoding="utf-8")
         write(readme, re.sub(r"\{% if license.*?endif %\}", "MIT", current_readme))
-        self.new_template_version("v9.20.0", remove_question)
+        self.new_template_version(old_tag, remove_question)
         write(readme, current_readme)
-        self.new_template_version("v9.21.0", restore_question)
+        self.new_template_version(new_tag, restore_question)
+
+    def test_drift_compares_recorded_version(self):
+        """--drift renders the version in _commit, not the latest tag."""
+        self.pre_license_versions("v9.30.0", "v9.31.0")
+        # --drift only runs for a remote-style source, so address the local template by URL.
+        source = "git+" + self.template.as_uri()
+        dest = self.tmp / "drift" / "ai-home-example-assisted-private"
+        run(COPIER + ["copy", "--defaults", "--quiet", "--vcs-ref", "v9.30.0",
+                      "--data-file", str(FIXTURES / (dest.name + ".yml")), source, str(dest)])
+        self.init_repo(dest)
+        code, out = self.validate(dest, "--drift")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("drift check skipped", out)
+
+    def test_update_from_answers_without_license(self):
+        """A repository generated before the license question gets the default for its visibility."""
+        self.pre_license_versions("v9.20.0", "v9.21.0")
 
         for fixture, license_id in (("ai-home-example-assisted-private", "proprietary"),
                                     ("ai-biz-example-assisted", "mit")):

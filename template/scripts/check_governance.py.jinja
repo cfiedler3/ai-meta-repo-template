@@ -378,7 +378,8 @@ def check_drift(root, answers, rep):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / root.resolve().name
         shutil.copytree(root, work, ignore=shutil.ignore_patterns("data"))
-        result = subprocess.run(copier + ["recopy", "--defaults", "--overwrite", "--quiet", str(work)],
+        result = subprocess.run(copier + ["recopy", "--defaults", "--overwrite", "--quiet",
+                                          "--vcs-ref=:current:", str(work)],
                                 capture_output=True, text=True)
         if result.returncode != 0:
             rep.warn("drift check skipped: template not reachable or recopy failed: %s"

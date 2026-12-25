@@ -126,6 +126,10 @@ license:
     "proprietary - all rights reserved, no license granted": proprietary
     "mit - MIT open-source license": mit
   default: "{{ 'mit' if visibility == 'public' else 'proprietary' }}"
+  validator: >-
+    {%- if license == 'proprietary' and visibility == 'public' -%}
+    The proprietary notice is written for private repositories. Choose mit for a public repository.
+    {%- endif -%}
 
 copyright_holder:
   type: str

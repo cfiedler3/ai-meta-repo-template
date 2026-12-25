@@ -5,12 +5,12 @@
 
 ## Context
 
-`standard-naming-project.md` Section 7 deferred sub-project nesting rules (for example, `home-maint` and `home-maint-porch`). Without them, a child project's name cannot be validated against its parent, a child segment cannot be told apart from a descriptor, and renames that cascade from a parent are undefined. Existing projects waiting on this rule are a household maintenance parent and its gardening child.
+`standard-naming-project.md` Section 7 deferred sub-project nesting rules (for example, `home-example` and `home-example-porch`). Without them, a child project's name cannot be validated against its parent, a child segment cannot be told apart from a descriptor, and renames that cascade from a parent are undefined. Existing projects are waiting on this rule.
 
 ## Decision
 
 1. **Separate project or folder.** A sub-project is a separate project only when it has its own lifecycle, context, and assistant project. Otherwise it is a folder inside the parent (for example, an individual build is `docs/projects/<name>.md` in the parent, not a project).
-2. **Name.** A child's Project ID is the parent's Project ID, without its visibility suffix, plus exactly one `child` segment: `ai-home-maint` → `ai-home-maint-porch`.
+2. **Name.** A child's Project ID is the parent's Project ID, without its visibility suffix, plus exactly one `child` segment: `ai-home-example` → `ai-home-example-porch`.
 3. **Child versus descriptor.** Descriptors are the closed list in Section 7 (`-api`, `-ui`, `-scripts`, `-infra`). Any other segment after a parent's ID is a child. Segment order: `[backing]-[domain]-[project]-[child]-[descriptor]-[visibility]`.
 4. **Same backing and domain.** A child carries the parent's backing prefix and domain, as components already do. A mixed pair (`hm-` parent, `ai-` child) is not allowed; promoting or demoting one promotes or demotes both.
 5. **Depth and layout.** One level of nesting only. Local folders stay flat at `<projects-root>/<Project ID>/` (Section 2); a child is never cloned or stored inside its parent's folder.

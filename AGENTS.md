@@ -72,6 +72,6 @@ AI systems are collaborators, not autonomous agents. The owner directs the work 
 
 | Module | Status | Reference |
 |---|---|---|
-| Efficiency routing | enabled | `<projects-root>/ai-meta-code-efficiency/AGENTS.md` |
+| Efficiency routing | enabled | `<projects-root>/ai-meta-code-efficiency/EFFICIENCY.md` |
 
 Read each enabled module's reference before starting work. The reference is a sibling clone, not a copy in this repository. In a hosted session without a projects folder, attach the module's repository and clone it as a sibling first. Generated repositories choose this with the `efficiency_routing` question (default off).

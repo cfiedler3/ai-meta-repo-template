@@ -59,10 +59,12 @@ Actions an existing repository needs after a specific template release.
 | Release | Applies to | Action |
 |---|---|---|
 | v1.4.0 | Repositories with efficiency routing enabled | The module reference moves to `<projects-root>/ai-meta-code-efficiency/AGENTS.md`. Under Copier: `copier update` to v1.4.0. Not under Copier: edit the path in the Optional modules table by hand |
+| next release | Repositories with efficiency routing enabled | The module reference changes to `<projects-root>/ai-meta-code-efficiency/EFFICIENCY.md`, the policy entry point. Under Copier: `copier update` to that release. Not under Copier: edit the path in the Optional modules table by hand |
 
 ## 7. Change Log
 
 | Date | Change |
 |---|---|
+| 2026-12-24 | Section 6: next release; efficiency module reference moves to `EFFICIENCY.md` |
 | 2026-12-20 | Section 6: release actions; v1.4.0 efficiency module path |
 | 2026-11-27 | Initial version. Execution not authorized |

@@ -14,3 +14,4 @@ Architecture decision records for the template itself. One file per decision, nu
 | [0008](0008-multi-repo-projects.md) | Multi-repo projects: the Project ID is the shared prefix at the project segment; the exact match is the hub |
 | [0009](0009-standalone-products-and-optional-hub.md) | Multi-repo members can be standalone products; the hub is optional |
 | [0010](0010-license-choice.md) | License is a Copier answer: proprietary by default for private repositories, MIT for public |
+| [0011](0011-project-section-guarantee.md) | Proposed: keep one `AGENTS.md`; the governance check guarantees the project section across template updates |
